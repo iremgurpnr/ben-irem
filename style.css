@@ -644,44 +644,90 @@ footer .wrap {
 .about-intro { max-width: 52rem; font-size: 1.18rem; }
 
 body:has(#v-about:not([hidden]))::before {
-  opacity: .09;
+  opacity: .025;
   background-position: right center;
 }
 
 #v-about.about-page {
-  max-width: 780px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding-top: clamp(5.5rem, 9vw, 7rem);
+  padding-top: clamp(6.25rem, 9vw, 7.5rem);
   padding-bottom: 4.5rem;
 }
 
-#v-about > .kicker {
-  display: block;
-  margin-bottom: .55rem;
+#v-about .about-editorial {
+  display: grid;
+  grid-template-columns: minmax(220px, 32%) minmax(0, 68%);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  border: 1px solid rgba(83,112,94,.12);
+  border-radius: 22px;
+  background: rgba(255,255,252,.96);
+  box-shadow: 0 20px 60px rgba(38,55,45,.07);
 }
 
-#v-about > h1 {
-  margin: 0 0 1.35rem;
-  line-height: 1.12;
+#v-about .about-side {
+  position: relative;
+  padding-top: .15rem;
+}
+
+#v-about .about-side .kicker {
+  display: block;
+  margin-bottom: .75rem;
+}
+
+#v-about .about-side h1 {
+  margin: 0 0 1.1rem;
+  font-size: clamp(2.6rem, 5vw, 4.1rem);
+  line-height: 1.05;
   overflow: visible;
+}
+
+#v-about .about-side-intro {
+  max-width: 20rem;
+  margin: 0 0 1.35rem;
+  color: #52665a;
+  font: italic 500 1.08rem/1.55 "Newsreader", Georgia, serif;
+}
+
+#v-about .about-focuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  max-width: 20rem;
+}
+
+#v-about .about-focuses span {
+  padding: .42rem .68rem;
+  border: 1px solid rgba(83,112,94,.16);
+  border-radius: 999px;
+  background: #f4f7f1;
+  color: #48604f;
+  font-size: .72rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+#v-about .about-main {
+  min-width: 0;
+  max-width: 720px;
 }
 
 #v-about .about-intro {
   max-width: 720px;
-  margin: 0 0 1.5rem;
-  color: #3e5046;
+  margin: 0 0 1.75rem;
+  color: #34483d;
   font: 500 1.22rem/1.65 "Plus Jakarta Sans", system-ui, sans-serif;
 }
 
 #v-about .about-me {
-  max-width: 760px;
-  margin: 0 0 2.5rem;
-  padding: clamp(1.5rem, 4vw, 2.25rem);
-  border: 1px solid rgba(83,112,94,.12);
-  border-radius: 18px;
-  background: rgba(255,255,250,.92);
-  box-shadow: 0 18px 50px rgba(38,55,45,.07);
-  backdrop-filter: blur(3px);
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 #v-about .about-me-text {
@@ -705,9 +751,15 @@ body:has(#v-about:not([hidden]))::before {
     padding-top: 5.25rem;
   }
 
-  #v-about .about-me {
+  #v-about .about-editorial {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
     padding: 1.35rem 1.25rem;
     border-radius: 14px;
+  }
+
+  #v-about .about-side h1 {
+    font-size: clamp(2.35rem, 12vw, 3.2rem);
   }
 
   #v-about .about-intro {
