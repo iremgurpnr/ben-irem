@@ -1642,10 +1642,14 @@ window.addEventListener("load", () => {
 
 
 // Keşif dairelerinin tamamı doğrudan ilgili sayfaya gider.
-// Kullanıcının dairenin içindeki ayrı bir butonu aramasına gerek yoktur.
+// Tamamlanmamış oyun ve bilim alanları için sayfa değişimi yerine bildirim açılır.
 document.querySelectorAll("#v-home .home-orbit").forEach(card => {
   const openPage = () => {
     const page = card.dataset.page;
+    if (page === "games" || page === "science") {
+      openComingSoon();
+      return;
+    }
     if (page) window.location.hash = page;
   };
   card.addEventListener("click", openPage);
@@ -1934,6 +1938,52 @@ route();
   window.addEventListener('hashchange', close);
 })();
 </script>
+  <div aria-hidden="true" class="coming-soon-overlay" id="comingSoonOverlay">
+  <section aria-labelledby="comingSoonTitle" aria-modal="true" class="coming-soon-dialog" role="dialog">
+  <button aria-label="Kapat" class="coming-soon-close" type="button">×</button>
+  <span aria-hidden="true" class="coming-soon-icon">✦</span>
+  <h2 id="comingSoonTitle">Bu bölüm hazırlanıyor</h2>
+  <p>Çok yakında güncellenecektir.</p>
+  </section>
+  </div>
+  <script>
+  const comingSoonOverlay = document.getElementById("comingSoonOverlay");
+
+  function openComingSoon() {
+    if (!comingSoonOverlay) return;
+    comingSoonOverlay.classList.add("is-open");
+    comingSoonOverlay.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    comingSoonOverlay.querySelector(".coming-soon-close").focus();
+  }
+
+  function closeComingSoon() {
+    if (!comingSoonOverlay) return;
+    comingSoonOverlay.classList.remove("is-open");
+    comingSoonOverlay.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  comingSoonOverlay?.querySelector(".coming-soon-close").addEventListener("click", closeComingSoon);
+  comingSoonOverlay?.addEventListener("click", event => {
+    if (event.target === comingSoonOverlay) closeComingSoon();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && comingSoonOverlay?.classList.contains("is-open")) {
+      closeComingSoon();
+    }
+  });
+
+  // Ayrıca Çalışmalarım sayfasındaki kartlardan bu bölümlere gidilmesini de engeller.
+  document.addEventListener("click", event => {
+    const link = event.target.closest("a[href='#games'], a[href='#science']");
+    if (!link) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openComingSoon();
+  });
+  </script>
 </body>
 </html>
 

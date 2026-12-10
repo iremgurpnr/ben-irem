@@ -956,6 +956,37 @@ footer .wrap {
 #v-home .home-orbit.on .back { display:flex !important; opacity:1; }
 #v-home .home-orbit:focus-visible { outline:3px solid #2e806c; outline-offset:5px; border-radius:50%; }
 
+/* Coming-soon notice for discovery areas that have not been completed yet */
+.coming-soon-overlay{
+  position:fixed;inset:0;z-index:10050;
+  display:none;align-items:center;justify-content:center;
+  padding:1.25rem;background:rgba(25,40,32,.58);
+  backdrop-filter:blur(6px);
+}
+.coming-soon-overlay.is-open{display:flex}
+.coming-soon-dialog{
+  position:relative;width:min(420px,100%);
+  background:#f7f4ed;color:#26372d;
+  border:1px solid rgba(83,112,94,.18);border-radius:18px;
+  box-shadow:0 24px 80px rgba(21,35,27,.28);
+  padding:2.25rem 2rem 1.8rem;text-align:center;
+}
+.coming-soon-close{
+  position:absolute;right:.85rem;top:.75rem;
+  width:36px;height:36px;border:0;border-radius:50%;
+  background:#e8eee5;color:#26372d;font-size:1.55rem;line-height:1;
+  cursor:pointer;
+}
+.coming-soon-close:hover,.coming-soon-close:focus-visible{background:#dbe5d9;outline:2px solid #55705e;outline-offset:2px}
+.coming-soon-icon{
+  display:inline-grid;place-items:center;width:58px;height:58px;
+  margin-bottom:.9rem;border-radius:50%;
+  background:linear-gradient(145deg,#dfe9df,#cbdacb);
+  color:#55705e;font-size:1.55rem;
+}
+.coming-soon-dialog h2{font:500 clamp(1.35rem,4vw,1.75rem) Georgia,serif;margin:0 0 .55rem}
+.coming-soon-dialog p{margin:0;color:#59645b;font-size:1rem;line-height:1.6}
+
 /* Restored navigation from each opened discovery circle */
 #v-home .home-orbit .orbit-open {
   position:relative;
