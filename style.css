@@ -642,6 +642,84 @@ footer .wrap {
 /* About page: a personal story rather than a conventional CV */
 .about-page { max-width: 1000px; margin: 0 auto; }
 .about-intro { max-width: 52rem; font-size: 1.18rem; }
+
+body:has(#v-about:not([hidden]))::before {
+  opacity: .09;
+  background-position: right center;
+}
+
+#v-about.about-page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding-top: clamp(5.5rem, 9vw, 7rem);
+  padding-bottom: 4.5rem;
+}
+
+#v-about > .kicker {
+  display: block;
+  margin-bottom: .55rem;
+}
+
+#v-about > h1 {
+  margin: 0 0 1.35rem;
+  line-height: 1.12;
+  overflow: visible;
+}
+
+#v-about .about-intro {
+  max-width: 720px;
+  margin: 0 0 1.5rem;
+  color: #3e5046;
+  font: 500 1.22rem/1.65 "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+#v-about .about-me {
+  max-width: 760px;
+  margin: 0 0 2.5rem;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border: 1px solid rgba(83,112,94,.12);
+  border-radius: 18px;
+  background: rgba(255,255,250,.92);
+  box-shadow: 0 18px 50px rgba(38,55,45,.07);
+  backdrop-filter: blur(3px);
+}
+
+#v-about .about-me-text {
+  max-width: 68ch;
+}
+
+#v-about .about-me-text p {
+  max-width: 68ch;
+  margin: 0 0 1.35rem;
+  color: #536158;
+  font-size: 1.03rem;
+  line-height: 1.82;
+}
+
+#v-about .about-me-text p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 760px) {
+  #v-about.about-page {
+    padding-top: 5.25rem;
+  }
+
+  #v-about .about-me {
+    padding: 1.35rem 1.25rem;
+    border-radius: 14px;
+  }
+
+  #v-about .about-intro {
+    font-size: 1.08rem;
+  }
+
+  #v-about .about-me-text p {
+    font-size: .98rem;
+    line-height: 1.78;
+  }
+}
+
 .about-story { margin: 3.2rem 0 2.5rem; }
 .story-heading { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem; }
 .story-index, .detail-number {
@@ -1631,7 +1709,7 @@ html[lang="sv"] #v-home .orbit-center h2 {
 #v-family .family-photo-orbit-4 .family-bubble-x img{aspect-ratio:3/4}
 @media(max-width:650px){#v-family .family-photo-orbit-4 .school-bubble.school-bubble{width:82%}}
 #v-family .family-bubble-video{border-radius:28px}#v-family .family-bubble-video video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;display:block;background:#222}#v-family .family-bubble-video figcaption{font:normal .88rem/1.6 Georgia,serif;padding:.8rem .4rem .1rem}
-#v-about .about-me{display:block;margin:2.2rem 0 1rem}#v-about .about-me-text{max-width:72ch}#v-about .about-me-text p{margin:0 0 1rem;color:var(--muted);line-height:1.85;font-size:1.02rem}#v-belgium .belgium-me-photos{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:2.2rem;margin:2.5rem auto 0}#v-belgium .belgium-me-photo{width:min(300px,86%);margin:0;text-align:center}#v-belgium .belgium-me-photo figcaption strong{display:block}#v-belgium .belgium-me-photo figcaption span{display:block;font:normal .85rem/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--muted);opacity:.85;margin-top:.15rem}#v-belgium .belgium-me-photo img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 14px 30px rgba(15,41,66,.14)}#v-belgium .belgium-me-photo figcaption{margin-top:.8rem}
+#v-belgium .belgium-me-photos{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:2.2rem;margin:2.5rem auto 0}#v-belgium .belgium-me-photo{width:min(300px,86%);margin:0;text-align:center}#v-belgium .belgium-me-photo figcaption strong{display:block}#v-belgium .belgium-me-photo figcaption span{display:block;font:normal .85rem/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--muted);opacity:.85;margin-top:.15rem}#v-belgium .belgium-me-photo img{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 14px 30px rgba(15,41,66,.14)}#v-belgium .belgium-me-photo figcaption{margin-top:.8rem}
 .mk-folders{grid-template-columns:repeat(4,minmax(0,1fr));gap:2.4rem 1.2rem}@media(max-width:1000px){.mk-folders{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.mk-folders{grid-template-columns:1fr}}.mk-f4{--mk-c:#c0587f;--mk-c2:#7d2a50;--mk-c3:#e59ab9}.certificate-note{align-items:flex-start}.certificate-note strong:not(:first-of-type){margin-top:.55rem}.certificate-note .cert-from{display:block;color:var(--muted);font-size:.72rem}#v-photos .ph-room{position:relative;overflow:hidden;margin:1.2rem 0 2rem;padding:clamp(2.6rem,6vw,5rem) clamp(1.2rem,4vw,4rem) clamp(5rem,9vw,7rem);border-radius:22px;color:#f1ebe0;background:radial-gradient(120% 70% at 50% 0%,#2b2e34 0%,#1b1d21 55%,#121316 100%);box-shadow:0 30px 70px rgba(10,12,16,.38)}#v-photos .ph-room::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:screen;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}#v-photos .ph-room::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(34px,5vw,52px);background:linear-gradient(#0c0d0f,#1b1815);border-top:1px solid rgba(255,255,255,.08);box-shadow:0 -14px 30px rgba(0,0,0,.35)}#v-photos .ph-room>*{position:relative;z-index:1}#v-photos .ph-head{text-align:center;max-width:780px;margin:0 auto}#v-photos .ph-kicker{display:block;color:#c9a55a;letter-spacing:.28em;font-size:.78rem;font-weight:700}#v-photos .ph-title{margin:0;font:400 clamp(2.5rem,6.4vw,4.6rem)/1.02 "Cormorant Garamond","Newsreader",Georgia,serif;letter-spacing:-.005em;color:#f6f0e4}#v-photos .ph-sub{margin:1rem 0 0;font:italic 400 clamp(1.05rem,2.3vw,1.5rem)/1.3 "Cormorant Garamond","Newsreader",Georgia,serif;letter-spacing:.02em;color:#d8cbb2}#v-photos .ph-rule{display:block;width:64px;height:1px;margin:1.8rem auto 0;background:#c9a55a}#v-photos .ph-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.8rem,3.6vw,3.4rem);align-items:start;max-width:1020px;margin:clamp(2.6rem,6vw,4.4rem) auto 0}#v-photos .ph{position:relative;display:block;margin:0 0 clamp(2.2rem,4.2vw,3.6rem);break-inside:avoid;cursor:zoom-in;outline-offset:10px}#v-photos .ph.md{width:88%;margin-left:auto;margin-right:auto;margin-bottom:clamp(2.2rem,4.2vw,3.6rem)}#v-photos .ph.sm{width:74%;margin-left:auto;margin-right:auto;margin-bottom:clamp(2.2rem,4.2vw,3.6rem)}#v-photos .ph-frame{position:relative;padding:var(--fw,10px);background:var(--fc,#101113);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.45),0 30px 40px -20px rgba(0,0,0,.8),0 6px 14px rgba(0,0,0,.45);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}#v-photos .ph:hover .ph-frame,#v-photos .ph:focus-visible .ph-frame{transform:translateY(-7px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),inset 0 -1px 0 rgba(0,0,0,.45),0 44px 52px -22px rgba(0,0,0,.85),0 8px 18px rgba(0,0,0,.5)}#v-photos .ph-frame::before{content:"";position:absolute;left:50%;top:-15px;width:42%;height:5px;transform:translateX(-50%);border-radius:3px;background:linear-gradient(#dcbc76,#8c6b2c);box-shadow:0 0 22px 8px rgba(255,222,150,.16)}#v-photos .ph-frame::after{content:"";position:absolute;left:10%;right:10%;top:-10px;height:46%;pointer-events:none;z-index:2;background:linear-gradient(180deg,rgba(255,228,176,.13),transparent);clip-path:polygon(34% 0,66% 0,100% 100%,0 100%)}#v-photos .ph-mat{background:var(--mc,#f5f1e9);padding:var(--mp,24px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),inset 0 2px 9px rgba(0,0,0,.22)}#v-photos .ph-mat img{display:block;width:100%;height:auto;box-shadow:0 0 0 1px rgba(0,0,0,.3)}#v-photos .s-black{--fc:#0f0f10;--fw:9px;--mc:#f5f1e9;--mp:clamp(14px,2.6vw,30px)}#v-photos .s-white{--fc:#eeeae2;--fw:11px;--mc:#fbfaf7;--mp:clamp(18px,3.4vw,42px)}#v-photos .s-oak{--fc:linear-gradient(135deg,#bb8b58,#8b6037 60%,#aa7d4c);--fw:12px;--mc:#f1ece2;--mp:clamp(12px,2.2vw,26px)}#v-photos .s-gold{--fc:linear-gradient(135deg,#d9b870,#9a7932 55%,#cba65b);--fw:8px;--mc:#f7f3ea;--mp:clamp(16px,3vw,36px)}#v-photos .s-ink{--fc:#0b0b0c;--fw:15px;--mc:#0b0b0c;--mp:0px}#v-photos .ph-col:nth-child(2){padding-top:2.4rem}#v-photos .ph-col:nth-child(3){padding-top:1rem}@media(max-width:700px){#v-photos .ph-wall{grid-template-columns:1fr}#v-photos .ph-col:nth-child(2),#v-photos .ph-col:nth-child(3){padding-top:0}}@media(prefers-reduced-motion:reduce){#v-photos .ph-frame{transition:none}}
 
 #v-belgium .belgium-flip-card,#v-belgium .belgium-friendship-flip,#v-belgium .belgium-april23-flip{cursor:pointer}
