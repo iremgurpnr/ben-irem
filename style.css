@@ -874,8 +874,9 @@ body:has(#v-about:not([hidden]))::before {
 #v-home .orbit-number { position:absolute; top:1.2rem; left:1.3rem; font:500 .72rem "Newsreader",Georgia,serif; color:rgba(29,99,184,.55); letter-spacing:.08em; }
 #v-home .orbit-dot { width:9px; height:9px; position:absolute; top:1.3rem; right:1.4rem; border-radius:50%; background:var(--orbit-accent); opacity:.75; }
 #v-home .orbit-copy { text-align:center; max-width:125px; }
-#v-home .orbit-label { display:block; font-size:.62rem; text-transform:uppercase; letter-spacing:.11em; color:var(--muted); }
-#v-home .orbit-copy h3 { font-family:"Newsreader",Georgia,serif; font-weight:500; font-size:1.28rem; line-height:1.17; margin:.2rem 0 0; }
+#v-home .home-orbit .orbit-label { display:none !important; }
+#v-home .orbit-copy { display:flex; align-items:center; justify-content:center; min-height:74px; }
+#v-home .orbit-copy h3 { font-family:"Newsreader",Georgia,serif; font-weight:500; font-size:1.28rem; line-height:1.17; margin:0; text-align:center; }
 #v-home .orbit-turn { position:absolute; bottom:1.1rem; color:var(--muted); font-size:.75rem; }
 #v-home .orbit-1 { --orbit-accent:#7fa8d7; top:8px; left:50%; transform:translateX(-50%); }
 #v-home .orbit-2 { --orbit-accent:#72b8ad; right:8px; top:50%; transform:translateY(-50%); }
