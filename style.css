@@ -1129,7 +1129,7 @@ body:has(#v-about:not([hidden]))::before {
 .game-group-note span{font-size:1.25rem;color:#55705e}
 .game-group-note p{margin:0;font-weight:600;line-height:1.55}
 .game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:start}
-.game-flip{--tilt:0deg;--lift:0px;position:relative;min-width:0;height:430px;perspective:1100px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:translateY(var(--lift)) rotate(var(--tilt));transition:transform .25s ease}
+.game-flip{--tilt:0deg;--lift:0px;position:relative;min-width:0;height:540px;perspective:1100px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transform:translateY(var(--lift)) rotate(var(--tilt));transition:transform .25s ease}
 .game-flip:nth-child(1){--tilt:-1.2deg;--lift:10px}
 .game-flip:nth-child(2){--tilt:.9deg;--lift:24px}
 .game-flip:nth-child(3){--tilt:.7deg;--lift:3px}
@@ -1152,8 +1152,10 @@ body:has(#v-about:not([hidden]))::before {
 .game-learning span{display:block;margin-bottom:.25rem;font:700 .72rem/1 "Courier New",monospace;letter-spacing:.08em;text-transform:uppercase}
 .game-learning p{margin:0;line-height:1.5}
 .game-card-footer{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-top:.9rem}
+.game-class-info{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:.32rem}
 .game-age{display:inline-flex;align-items:center;gap:.28rem;padding:.4rem .62rem;border:2px solid currentColor;border-radius:999px;font-size:.79rem;font-weight:700}
-.game-age strong{font-size:.88rem}
+.game-unit{max-width:26ch;color:var(--muted);font-size:.72rem;line-height:1.35}
+.game-program-note{margin:1.35rem auto 0;text-align:center;color:var(--muted);font-size:.78rem;line-height:1.45}
 .game-play{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem .95rem;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;box-shadow:4px 4px 0 #f2b632;transition:transform .18s ease,box-shadow .18s ease}
 .game-play:hover,.game-play:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #f2b632;outline:3px solid #2b5bb5;outline-offset:3px}
 
@@ -1173,7 +1175,7 @@ body:has(#v-about:not([hidden]))::before {
 }
 @media (min-width:1100px){
   .game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15rem}
-  .game-flip{height:455px}
+  .game-flip{height:500px}
   .game-face{padding:1.15rem}
   .game-face h2{font-size:1.55rem}
   .game-card-desc{font-size:.9rem}
@@ -1186,7 +1188,7 @@ body:has(#v-about:not([hidden]))::before {
   .game-hero h1{font-size:clamp(3.1rem,15vw,5.2rem)}
   .game-guide{grid-template-columns:1fr;padding:1.2rem}
   .game-grid{grid-template-columns:1fr;gap:1.25rem}
-  .game-flip,.game-flip:nth-child(n){height:430px;--lift:0px;--tilt:0deg}
+  .game-flip,.game-flip:nth-child(n){height:540px;--lift:0px;--tilt:0deg}
   .game-face{padding:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){
