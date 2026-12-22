@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <defs><filter id="r" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence baseFrequency=".014" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.3"/></filter></defs>
+  <rect width="640" height="360" fill="#DCEBFF"/><path d="M0 294c93-42 183-16 254 17 92 43 182 28 386-34v83H0Z" fill="#D4F3EF"/>
+  <g filter="url(#r)" stroke="#0F2942" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="338" cy="167" r="94" fill="#FFF0DF"/><circle cx="338" cy="167" r="70" fill="#F6F9FC"/>
+    <path d="M403 229 477 304" fill="none"/><path d="M468 292 494 276" fill="none"/>
+    <path d="M319 126c22-23 61-14 65 18 4 34-34 40-38 66" fill="none"/><circle cx="345" cy="236" r="7" fill="#0F2942"/>
+  </g>
+  <g filter="url(#r)" fill="#E67E22" stroke="#0F2942" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M111 94c32-42 80-18 68 24-8 28-47 34-48 65h-34c2-41 47-48 47-72 0-14-20-15-29-5Z"/>
+    <circle cx="114" cy="218" r="15"/>
+    <path d="M514 67c25-32 61-14 52 18-6 22-35 26-36 50h-26c1-31 36-36 36-55 0-10-15-11-22-4Z"/>
+    <circle cx="517" cy="160" r="12"/>
+  </g>
+  <path d="M97 288c50-21 96-21 134 1M455 67c31-18 64-17 95 2" fill="none" stroke="#009688" stroke-width="6" stroke-linecap="round"/>
+</svg>
